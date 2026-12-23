@@ -1,7 +1,7 @@
 <main>
     <h2>Suivi de mes candidatures</h2>
 
-@for (c of candidatures; track c.id) {
+@for (c of candidatures(); track c.id) {
     <article>
     <h3>{{ c.titre }}</h3>
     <p>Envoyée le {{ c.date }}</p>

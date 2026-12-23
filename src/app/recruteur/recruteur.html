@@ -1,0 +1,20 @@
+<main>
+    <h2>Candidatures reçues</h2>
+
+    @for (c of candidatures(); track c.id) {
+    <article>
+        <h3>{{ c.candidat }}</h3>
+        <p>{{ c.titre }} · envoyée le {{ c.date }}</p>
+        <label>
+        Statut
+        <select #choix (change)="changer(c.id, choix.value)">
+        @for (s of statuts; track s) {
+            <option [value]="s" [selected]="s === c.statut">{{ s }}</option>
+        }
+        </select>
+    </label>
+    </article>
+}
+
+    <a routerLink="/suivi">Voir le suivi côté candidat (démonstration)</a>
+</main>

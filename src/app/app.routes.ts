@@ -7,7 +7,7 @@ import { Header } from './header/header';
 import { Footer } from './footer/footer';
 import { Depot } from './depot/depot';
 import { Manager } from './manager/manager';
-
+import { Recruteur } from './recruteur/recruteur';
 export const routes: Routes = [
     { path: '', component: Offres },
     { path: 'postuler', component: Candidatures },
@@ -16,5 +16,6 @@ export const routes: Routes = [
     { path: 'header', component: Header },
     { path: 'footer', component: Footer },
     { path: 'depot-appel', component: Depot },
-    { path: 'manager', component: Manager }
+    { path: 'manager', component: Manager },
+    { path: 'recruteur', component: Recruteur }
 ];

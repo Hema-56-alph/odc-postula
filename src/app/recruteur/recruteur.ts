@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { candidatures } from '../suivi/donnees';
+
+@Component({
+  selector: 'app-recruteur',
+  imports: [RouterLink],
+  templateUrl: './recruteur.html',
+  styleUrl: './recruteur.scss',
+})
+export class Recruteur {
+  candidatures = candidatures;
+  statuts = ['Reçue', 'En examen', 'Entretien planifié', 'Retenue', 'Non retenue'];
+
+  changer(id: number, statut: string) {
+    this.candidatures.update((liste) => liste.map((c) => (c.id === id ? { ...c, statut } : c)));
+  }
+}
