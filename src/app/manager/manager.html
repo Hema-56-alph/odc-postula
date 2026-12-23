@@ -1,0 +1,22 @@
+<main>
+    <h2>Appels externes à valider</h2>
+
+    @for (a of appels(); track a.id) {
+    <article>
+        <h3>{{ a.titre }}</h3>
+        <p>{{ a.type }} · {{ a.organisation }}</p>
+        <p>{{ a.description }}</p>
+        <button type="button" (click)="valider(a.id)">Valider et publier</button>
+        <button type="button" class="rejet" (click)="rejeter(a.id)">Rejeter</button>
+    </article>
+} @empty {
+    <p>Aucun appel en attente.</p>
+}
+
+    <h2>Offres publiées</h2>
+        <ul>
+        @for (o of offres; track o.id) {
+        <li>{{ o.titre }} <span>{{ o.type }}</span></li>
+    }
+        </ul>
+</main>
