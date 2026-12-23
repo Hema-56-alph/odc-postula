@@ -5,14 +5,40 @@
     <p><a routerLink="/manager">Espace manager</a></p>
     <p><a routerLink="/recruteur">Espace recruteur</a></p>
     <button type="button" (click)="deconnecter()">Se déconnecter</button>
-} @else {
-    <form (submit)="valider($event, champ.value)">
-        <label>Mot de passe <input #champ type="password" required /></label>
-        <button type="submit">Se connecter</button>
+
+    } @else if (oubli()) {
+    <form (submit)="demander($event)">
+        <label>E-mail ou numéro de téléphone <input type="text" required /></label>
+        <button type="submit">Recevoir un lien</button>
     </form>
 
-    @if (erreur()) {
-    <p>Mot de passe incorrect.</p>
+    @if (message()) {
+        <p>{{ message() }}</p>
     }
+
+    <button type="button" class="lien" (click)="changerEcran(false)">Retour à la connexion</button>
+} @else {
+    <form (submit)="valider($event, contact.value, mdp.value)">
+        <label>E-mail ou numéro de téléphone <input #contact type="text" required /></label>
+        <label>Mot de passe <input #mdp type="password" required /></label>
+        <button type="submit">Se connecter</button>
+    </form>
+        <button type="button" class="lien" (click)="changerEcran(true)">Mot de passe oublié ?</button>
+        <p>Pas de compte ? Le personnel doit le demander à l’administrateur. Les candidats peuvent <a routerLink="/">consulter les offres</a> et postuler.</p>
+
+    @if (erreur()) {
+        <p>{{ erreur() }}</p>
+    }
+
+    <p class="separateur">ou</p>
+    <button type="button" class="secondaire" (click)="autreCompte('Google')">
+        <img src="logos/google.svg" alt="" /> Continuer avec le compte Google
+    </button>
+    <button type="button" class="secondaire" (click)="autreCompte('Facebook')">
+        <img src="logos/facebook.svg" alt="" /> Continuer avec le compte Facebook
+    </button>
+    <button type="button" class="secondaire" (click)="autreCompte('Microsoft')">
+        <img src="logos/microsoft.svg" alt="" /> Continuer avec le compte Microsoft
+    </button>
 }
 </main>

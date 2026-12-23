@@ -4,3 +4,10 @@ label { display: block; margin-bottom: 18px; font-weight: bold; }
 input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
 button { width: 100%; border: 0; border-radius: 8px; background: #ff7900; color: #000; padding: 13px 24px; font: inherit; font-weight: bold; cursor: pointer; }
 a { color: #c25a00; font-weight: bold; }
+.separateur { text-align: center; color: #777; }
+.secondaire { background: #fff; border: 1px solid #ccc; }
+button:disabled { color: #777; cursor: not-allowed; }
+.secondaire { margin-bottom: 10px; }
+.secondaire { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.secondaire img { width: 24px; height: 24px; object-fit: contain; }
+.lien { display: block; margin: 12px auto; padding: 0; width: auto; background: none; color: #c25a00; text-decoration: underline; }
