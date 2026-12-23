@@ -1,4 +1,7 @@
 <main>
+    @if (offre) {
+    <p>Offre : <b>{{ offre.titre }}</b></p>
+}
     @if (etape() === 'choix') {
     <h2>Comment voulez-vous postuler ?</h2>
     <button type="button" (click)="etape.set('compte')">Créer un compte</button>

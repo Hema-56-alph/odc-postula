@@ -6,7 +6,7 @@
     <p>{{ offre.description }}</p>
     <h3>Pièces à fournir</h3>
     <p>CV (obligatoire), diplômes et autres documents.</p>
-    <a class="bouton" routerLink="/postuler">Postuler</a>
+    <a class="bouton" routerLink="/postuler" [queryParams]="{ offre: offre.id }">Postuler</a>
 } @else {
     <p>Offre introuvable.</p>
 }
