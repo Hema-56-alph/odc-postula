@@ -1,0 +1,15 @@
+<main>
+    <h2>Ma candidature</h2>
+
+    @if (envoye()) {
+    <p>Votre candidature est envoyée (démonstration).</p>
+} @else {
+    <form (submit)="envoyer($event)">
+        <label>Nom <input type="text" required /></label>
+        <label>Prénom <input type="text" required /></label>
+        <label>E-mail <input type="email" required /></label>
+        <label>CV (PDF) <input type="file" accept=".pdf" required /></label>
+        <button type="submit">Envoyer</button>
+    </form>
+}
+</main>

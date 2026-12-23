@@ -1,0 +1,7 @@
+.banniere { background: #ff7900; padding: 40px 20px; text-align: center; }
+.banniere h1 { margin: 0; font-size: 32px; }
+main { max-width: 900px; margin: auto; padding: 20px; }
+.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+article { border: 1px solid #ddd; border-top: 5px solid #ff7900; padding: 16px; }
+article span { color: #c25a00; font-weight: bold; }
+a { display: inline-block; background: #ff7900; color: #000; padding: 10px 24px; font-weight: bold; text-decoration: none; }

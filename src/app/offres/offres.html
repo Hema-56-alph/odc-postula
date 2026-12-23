@@ -1,0 +1,19 @@
+<section class="banniere">
+    <h1>Bienvenue chez nous</h1>
+    <p>Formations, stages, emplois et hackathons</p>
+</section>
+
+<main>
+    <h2>Offres disponibles</h2>
+
+    <div class="liste">
+    @for (offre of offres; track offre.id) {
+    <article>
+        <span>{{ offre.type }}</span>
+        <h3>{{ offre.titre }}</h3>
+        <p>{{ offre.structure }}</p>
+        <a routerLink="/postuler">Postuler</a>
+        </article>
+    }
+    </div>
+</main>
