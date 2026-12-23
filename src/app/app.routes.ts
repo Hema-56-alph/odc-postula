@@ -8,6 +8,8 @@ import { Manager } from './manager/manager';
 import { Recruteur } from './recruteur/recruteur';
 import { Connexion } from './connexion/connexion';
 import { gardePersonnel } from './connexion/auth';
+import { Inscription } from './inscription/inscription';
+import { Admin } from './admin/admin';
 
 export const routes: Routes = [
     { path: '', component: Offres },
@@ -18,4 +20,6 @@ export const routes: Routes = [
     { path: 'connexion', component: Connexion },
     { path: 'manager', component: Manager, canActivate: [gardePersonnel] },
     { path: 'recruteur', component: Recruteur, canActivate: [gardePersonnel] },
+    { path: 'inscription', component: Inscription },
+    { path: 'admin', component: Admin, canActivate: [gardePersonnel] }
 ];

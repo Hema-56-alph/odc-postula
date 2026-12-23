@@ -4,6 +4,7 @@
     @if (connecte()) {
     <p><a routerLink="/manager">Espace manager</a></p>
     <p><a routerLink="/recruteur">Espace recruteur</a></p>
+    <p><a routerLink="/admin">Administration ({{ demandes() }} demande(s) en attente)</a></p>
     <button type="button" (click)="deconnecter()">Se déconnecter</button>
 
     } @else if (oubli()) {
@@ -24,7 +25,7 @@
         <button type="submit">Se connecter</button>
     </form>
         <button type="button" class="lien" (click)="changerEcran(true)">Mot de passe oublié ?</button>
-        <p>Pas de compte ? Le personnel doit le demander à l’administrateur. Les candidats peuvent <a routerLink="/">consulter les offres</a> et postuler.</p>
+        <p>Pas de compte ? <a routerLink="/inscription">Créer un compte</a></p>
 
     @if (erreur()) {
         <p>{{ erreur() }}</p>

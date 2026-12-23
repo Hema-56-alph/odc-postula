@@ -1,0 +1,14 @@
+<main>
+    <h2>Demandes de compte ({{ attente().length }})</h2>
+
+@for (c of attente(); track c.id) {
+    <article>
+        <h3>{{ c.nom }}</h3>
+        <p>{{ c.id }}</p>
+        <button type="button" (click)="approuver(c.id)">Accepter</button>
+        <button type="button" class="rejet" (click)="refuser(c.id)">Refuser</button>
+    </article>
+} @empty {
+    <p>Aucune demande en attente.</p>
+}
+</main>

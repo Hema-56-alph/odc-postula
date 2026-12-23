@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { connecte, connecter, deconnecter } from './auth';
+import { comptes, estApprouve } from './comptes';
 
 @Component({
   selector: 'app-connexion',
@@ -14,6 +15,7 @@ export class Connexion {
   erreur = signal('');
   oubli = signal(false);
   message = signal('');
+  demandes = computed(() => comptes().filter((c) => !c.approuve).length);
 
   valider(event: Event, saisie: string, motDePasse: string) {
     event.preventDefault();
@@ -23,11 +25,14 @@ export class Connexion {
 
     if (!email && !numero) {
       this.erreur.set('Saisissez un e-mail ou un numéro à 8 chiffres.');
+    } else if (!estApprouve(texte)) {
+      this.erreur.set('Ce compte n’existe pas ou n’est pas encore accepté.');
     } else {
       this.erreur.set(connecter(motDePasse) ? '' : 'Mot de passe incorrect.');
     }
   }
-    changerEcran(oubli: boolean) {
+
+  changerEcran(oubli: boolean) {
     this.oubli.set(oubli);
     this.erreur.set('');
     this.message.set('');

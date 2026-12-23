@@ -1,0 +1,15 @@
+<main>
+    <h2>Créer un compte personnel</h2>
+
+    <form (submit)="envoyer($event, nom.value, contact.value)">
+    <label>Nom et prénom <input #nom type="text" required /></label>
+    <label>E-mail ou numéro de téléphone <input #contact type="text" required /></label>
+    <button type="submit">Créer mon compte</button>
+    </form>
+
+@if (message()) {
+    <p>{{ message() }}</p>
+}
+
+    <a routerLink="/connexion">Retour à la connexion</a>
+</main>
