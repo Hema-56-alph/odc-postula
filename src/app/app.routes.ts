@@ -3,19 +3,19 @@ import { Offres } from './offres/offres';
 import { Candidatures } from './candidatures/candidatures';
 import { Suivi } from './suivi/suivi';
 import { Detail } from './detail/detail';
-import { Header } from './header/header';
-import { Footer } from './footer/footer';
 import { Depot } from './depot/depot';
 import { Manager } from './manager/manager';
 import { Recruteur } from './recruteur/recruteur';
+import { Connexion } from './connexion/connexion';
+import { gardePersonnel } from './connexion/auth';
+
 export const routes: Routes = [
     { path: '', component: Offres },
     { path: 'postuler', component: Candidatures },
     { path: 'suivi', component: Suivi },
     { path: 'offre/:id', component: Detail },
-    { path: 'header', component: Header },
-    { path: 'footer', component: Footer },
     { path: 'depot-appel', component: Depot },
-    { path: 'manager', component: Manager },
-    { path: 'recruteur', component: Recruteur }
+    { path: 'connexion', component: Connexion },
+    { path: 'manager', component: Manager, canActivate: [gardePersonnel] },
+    { path: 'recruteur', component: Recruteur, canActivate: [gardePersonnel] },
 ];
