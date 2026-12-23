@@ -1,0 +1,15 @@
+<main>
+    <h2>Suivi de mes candidatures</h2>
+
+@for (c of candidatures; track c.id) {
+    <article>
+    <h3>{{ c.titre }}</h3>
+    <p>Envoyée le {{ c.date }}</p>
+    <span>{{ c.statut }}</span>
+    </article>
+} @empty {
+    <p>Vous n’avez pas encore de candidature.</p>
+}
+
+    <a routerLink="/">Retour aux offres</a>
+</main>

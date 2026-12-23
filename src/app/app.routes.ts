@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
 import { Offres } from './offres/offres';
 import { Candidatures } from './candidatures/candidatures';
+import { Suivi } from './suivi/suivi';
 
 export const routes: Routes = [
     { path: '', component: Offres },
     { path: 'postuler', component: Candidatures },
+    { path: 'suivi', component: Suivi },
 ];
