@@ -13,7 +13,7 @@
         <span>{{ offre.type }}</span>
         <h3>{{ offre.titre }}</h3>
         <p>{{ offre.structure }}</p>
-        <a routerLink="/postuler">Postuler</a>
+        <a [routerLink]="['/offre', offre.id]">Voir l’offre</a>
         </article>
     }
     </div>

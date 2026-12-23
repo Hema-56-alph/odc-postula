@@ -1,0 +1,15 @@
+<main>
+@if (offre) {
+    <p class="type">{{ offre.type }}</p>
+    <h2>{{ offre.titre }}</h2>
+    <p>{{ offre.structure }}</p>
+    <p>{{ offre.description }}</p>
+    <h3>Pièces à fournir</h3>
+    <p>CV (obligatoire), diplômes et autres documents.</p>
+    <a class="bouton" routerLink="/postuler">Postuler</a>
+} @else {
+    <p>Offre introuvable.</p>
+}
+
+    <p><a routerLink="/">Retour aux offres</a></p>
+</main>
