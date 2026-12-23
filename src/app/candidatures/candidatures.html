@@ -1,26 +1,35 @@
 <main>
-@if (!acces()) {
+    @if (etape() === 'choix') {
+    <h2>Comment voulez-vous postuler ?</h2>
+    <button type="button" (click)="etape.set('compte')">Créer un compte</button>
+    <button type="button" (click)="etape.set('invite')">Continuer sans compte</button>
+} @else if (etape() === 'compte') {
+    <h2>Créer un compte</h2>
+    <form (submit)="creerCompte($event)">
+    <label>E-mail <input type="email" required /></label>
+    <label>Mot de passe <input type="password" minlength="8" required /></label>
+    <button type="submit">Créer mon compte</button>
+    </form>
+} @else if (etape() === 'invite') {
     <h2>Vérifiez votre accès</h2>
     <p>Votre mot de passe temporaire (démonstration) : <b>{{ code }}</b></p>
-
     <form (submit)="valider($event, champ.value)">
-        <label>Mot de passe <input #champ type="text" required /></label>
-        <button type="submit">Valider</button>
+    <label>Mot de passe <input #champ type="text" required /></label>
+    <button type="submit">Valider</button>
     </form>
-
     @if (erreur()) {
-        <p>Mot de passe incorrect.</p>
+    <p>Mot de passe incorrect.</p>
     }
-} @else if (envoye()) {
-    <p>Votre candidature est envoyée (démonstration).</p>
-} @else {
+} @else if (etape() === 'formulaire') {
     <h2>Ma candidature</h2>
     <form (submit)="envoyer($event)">
-        <label>Nom <input type="text" required /></label>
-        <label>Prénom <input type="text" required /></label>
-        <label>E-mail <input type="email" required /></label>
-        <label>CV (PDF) <input type="file" accept=".pdf" required /></labe>
-        <button type="submit">Envoyer</button>
+    <label>Nom <input type="text" required /></label>
+    <label>Prénom <input type="text" required /></label>
+    <label>E-mail <input type="email" required /></label>
+    <label>CV (PDF) <input type="file" accept=".pdf" required /></label>
+    <button type="submit">Envoyer</button>
     </form>
+} @else {
+    <p>Votre candidature est envoyée (démonstration).</p>
 }
 </main>
