@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { appels } from '../depot/appels';
 import { OFFRES } from '../offres/donnees';
+import { sauver } from '../stockage';
 
 @Component({
   selector: 'app-manager',
@@ -21,11 +22,13 @@ export class Manager {
         structure: appel.organisation,
         description: appel.description,
       });
+      sauver('offres', this.offres);
       this.rejeter(id);
     }
   }
 
   rejeter(id: number) {
     this.appels.update((liste) => liste.filter((a) => a.id !== id));
+    sauver('appels', this.appels());
   }
 }

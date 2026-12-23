@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { appels } from './appels';
+import { sauver } from '../stockage';
 
 @Component({
   selector: 'app-depot',
@@ -22,6 +23,7 @@ export class Depot {
       description: String(donnees.get('description')),
     };
     appels.update((liste) => [...liste, appel]);
+    sauver('appels', appels());
     this.envoye.set(true);
   }
 }

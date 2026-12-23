@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { candidatures } from '../suivi/donnees';
+import { sauver } from '../stockage';
 
 @Component({
   selector: 'app-recruteur',
@@ -14,5 +15,6 @@ export class Recruteur {
 
   changer(id: number, statut: string) {
     this.candidatures.update((liste) => liste.map((c) => (c.id === id ? { ...c, statut } : c)));
+    sauver('candidatures-v2', this.candidatures());
   }
 }
