@@ -26,6 +26,7 @@
     </form>
         <button type="button" class="lien" (click)="changerEcran(true)">Mot de passe oublié ?</button>
         <p>Pas de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+        <p>Vous êtes candidat ? <a routerLink="/">Continuer sans compte</a></p>
 
     @if (erreur()) {
         <p>{{ erreur() }}</p>
