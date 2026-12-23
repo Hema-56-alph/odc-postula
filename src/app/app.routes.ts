@@ -14,5 +14,5 @@ export const routes: Routes = [
     { path: 'offre/:id', component: Detail },
     { path: 'header', component: Header },
     { path: 'footer', component: Footer },
-    { path: 'depot', component: Depot }
+    { path: 'depot-appel', component: Depot }
 ];
