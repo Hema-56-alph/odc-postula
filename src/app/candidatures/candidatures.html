@@ -1,14 +1,25 @@
 <main>
-    <h2>Ma candidature</h2>
+@if (!acces()) {
+    <h2>Vérifiez votre accès</h2>
+    <p>Votre mot de passe temporaire (démonstration) : <b>{{ code }}</b></p>
 
-    @if (envoye()) {
+    <form (submit)="valider($event, champ.value)">
+        <label>Mot de passe <input #champ type="text" required /></label>
+        <button type="submit">Valider</button>
+    </form>
+
+    @if (erreur()) {
+        <p>Mot de passe incorrect.</p>
+    }
+} @else if (envoye()) {
     <p>Votre candidature est envoyée (démonstration).</p>
 } @else {
+    <h2>Ma candidature</h2>
     <form (submit)="envoyer($event)">
         <label>Nom <input type="text" required /></label>
         <label>Prénom <input type="text" required /></label>
         <label>E-mail <input type="email" required /></label>
-        <label>CV (PDF) <input type="file" accept=".pdf" required /></label>
+        <label>CV (PDF) <input type="file" accept=".pdf" required /></labe>
         <button type="submit">Envoyer</button>
     </form>
 }
