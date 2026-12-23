@@ -1,0 +1,25 @@
+<main>
+    <h2>Déposer un lancement d’appel</h2>
+
+@if (envoye()) {
+    <p>Merci. Votre appel sera examiné par un manager avant publication (démonstration).</p>
+} @else {
+    <form (submit)="envoyer($event)">
+        <label>Nom de l’organisation <input type="text" required /></label>
+        <label>E-mail de contact <input type="email" required /></label>
+        <label>Titre de l’appel <input type="text" required /></label>
+        <label>Type
+        <select required>
+        <option value="">Choisir</option>
+        <option>Hackathon</option>
+        <option>Stage</option>
+        <option>Formation</option>
+        <option>Emploi</option>
+        </select>
+        </label>
+        <label>Date limite <input type="date" required /></label>
+        <label>Description <textarea rows="5" required></textarea></label>
+        <button type="submit">Envoyer l’appel</button>
+    </form>
+}
+</main>

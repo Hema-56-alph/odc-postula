@@ -5,6 +5,7 @@ import { Suivi } from './suivi/suivi';
 import { Detail } from './detail/detail';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
+import { Depot } from './depot/depot';
 
 export const routes: Routes = [
     { path: '', component: Offres },
@@ -12,5 +13,6 @@ export const routes: Routes = [
     { path: 'suivi', component: Suivi },
     { path: 'offre/:id', component: Detail },
     { path: 'header', component: Header },
-    { path: 'footer', component: Footer }
+    { path: 'footer', component: Footer },
+    { path: 'depot', component: Depot }
 ];
