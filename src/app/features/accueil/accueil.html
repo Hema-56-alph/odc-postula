@@ -1,0 +1,32 @@
+<section class="banniere">
+    <h1>Bienvenue à Orange Digital Center</h1>
+    <p>Trouvez une offre, postulez et suivez votre candidature.</p>
+</section>
+
+<main>
+<nav class="actions">
+    <a routerLink="/offres"><span aria-hidden="true">🔎</span> Voir les offres</a>
+    <a routerLink="/suivi"><span aria-hidden="true">📋</span> Suivre ma candidature</a>
+    <a routerLink="/connexion"><span aria-hidden="true">👤</span> Espace personnel</a>
+</nav>
+
+    <h2>Tableau de bord</h2>
+    <div class="chiffres">
+    <div><strong>{{ total }}</strong> offres publiées</div>
+    <div><strong>{{ stats.length }}</strong> types d’offres</div>
+    <div><strong>{{ structures }}</strong> structures</div>
+</div>
+
+    <h2>Nombre d’offres par type</h2>
+    <ul class="diagramme">
+    @for (s of stats; track s.type) {
+        <li [title]="s.type + ' : ' + s.nombre">
+        <span class="nom">{{ s.type }}</span>
+        <span class="piste">
+        <span class="barre" [style.width.%]="(s.nombre / maximum) * 90"></span>
+        <b>{{ s.nombre }}</b>
+        </span>
+        </li>
+    }
+    </ul>
+</main>

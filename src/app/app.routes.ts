@@ -10,6 +10,7 @@ import { Connexion } from './connexion/connexion';
 import { gardePersonnel } from './connexion/auth';
 import { Inscription } from './inscription/inscription';
 import { Admin } from './admin/admin';
+import { Accueil } from './features/accueil/accueil';
 
 export const routes: Routes = [
     { path: '', component: Offres },
@@ -21,5 +22,7 @@ export const routes: Routes = [
     { path: 'manager', component: Manager, canActivate: [gardePersonnel] },
     { path: 'recruteur', component: Recruteur, canActivate: [gardePersonnel] },
     { path: 'inscription', component: Inscription },
-    { path: 'admin', component: Admin, canActivate: [gardePersonnel] }
+    { path: 'admin', component: Admin, canActivate: [gardePersonnel] },
+    { path: 'accueil', component: Accueil },
+    { path: 'Offres', component: Offres }
 ];
