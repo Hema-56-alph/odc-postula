@@ -1,8 +1,19 @@
 import { charger } from '../stockage';
 
-export const OFFRES = charger('offres', [
-    { id: 1, type: 'Formation', titre: 'Développement Full Stack', structure: 'École du code', description: 'Formation pratique au développement web, côté serveur et côté interface.' },
-    { id: 2, type: 'Hackathon', titre: 'Hackathon logiciel', structure: 'École du code', description: 'Créez une solution logicielle en équipe.' },
-    { id: 3, type: 'Atelier', titre: 'Objets connectés', structure: 'Fablab Solidaire', description: 'Découvrez l’électronique et les objets connectés.' },
-    { id: 4, type: 'Incubation', titre: 'Du prototype à l’entreprise', structure: 'Orange Fab', description: 'Transformez votre prototype en produit et créez votre entreprise.' },
+export interface Offre {
+    id: number;
+    type: string;
+    titre: string;
+    structure: string;
+    description: string;
+    externe?: boolean;
+}
+
+export const OFFRES = charger<Offre[]>('offres', [
+    { id: 1, type: 'Stage', titre: 'Développement Full Stack', structure: 'Association Tech Faso', description: 'Stage de développement d\'une application web.', externe: true },
+    { id: 2, type: 'Hackathon', titre: 'Hackathon logiciel', structure: 'Association Tech Faso', description: 'Concours de programmation pour les jeunes développeurs.', externe: true },
+    { id: 3, type: 'Stage', titre: 'Analyse de données', structure: 'Entreprise Data Solutions', description: 'Stage d\'analyse et visualisation de données.', externe: false },
+    { id: 4, type: 'Stage', titre: 'Développement mobile', structure: 'Startup MobileTech', description: 'Stage de développement d\'applications mobiles.', externe: false },
+    { id: 5, type: 'Hackathon', titre: 'Concours de cybersécurité', structure: 'Association CyberSafe', description: 'Compétition de cybersécurité pour les étudiants.', externe: true },
+    { id: 6, type: 'Stage', titre: 'Développement Front-End', structure: 'Agence Web Creativa', description: 'Stage de développement front-end pour des projets web.', externe: false },
 ]);

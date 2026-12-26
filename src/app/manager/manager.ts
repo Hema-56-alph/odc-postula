@@ -21,6 +21,7 @@ export class Manager {
         titre: appel.titre,
         structure: appel.organisation,
         description: appel.description,
+        externe: true,
       });
       sauver('offres', this.offres);
       this.rejeter(id);

@@ -13,7 +13,8 @@ import { Admin } from './admin/admin';
 import { Accueil } from './features/accueil/accueil';
 
 export const routes: Routes = [
-    { path: '', component: Offres },
+    { path: '', component: Accueil },
+    { path: 'offres', component: Offres },
     { path: 'postuler', component: Candidatures },
     { path: 'suivi', component: Suivi },
     { path: 'offre/:id', component: Detail },
@@ -23,6 +24,4 @@ export const routes: Routes = [
     { path: 'recruteur', component: Recruteur, canActivate: [gardePersonnel] },
     { path: 'inscription', component: Inscription },
     { path: 'admin', component: Admin, canActivate: [gardePersonnel] },
-    { path: 'accueil', component: Accueil },
-    { path: 'Offres', component: Offres }
 ];

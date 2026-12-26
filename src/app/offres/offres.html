@@ -11,6 +11,9 @@
     @for (offre of offres; track offre.id) {
     <article>
         <span>{{ offre.type }}</span>
+        @if (offre.externe) {
+        <span class="externe">Externe</span>
+        }
         <h3>{{ offre.titre }}</h3>
         <p>{{ offre.structure }}</p>
         <a [routerLink]="['/offre', offre.id]">Voir l’offre</a>

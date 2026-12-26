@@ -1,6 +1,9 @@
 <main>
 @if (offre) {
     <p class="type">{{ offre.type }}</p>
+        @if (offre.externe) {
+    <p class="externe">Externe : offre proposée par un organisme partenaire</p>
+    }
     <h2>{{ offre.titre }}</h2>
     <p>{{ offre.structure }}</p>
     <p>{{ offre.description }}</p>

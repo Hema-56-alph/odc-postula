@@ -13,3 +13,4 @@ a { display: inline-block; background: #ff7900; color: #000; border-radius: 8px;
 a:hover { background: #000; color: #fff; }
 .banniere a { background: #000; color: #fff; }
 .banniere a:hover { background: #fff; color: #000; }
+article span.externe { background: #000; color: #fff; border-radius: 4px; padding: 2px 8px; margin-left: 8px; }
