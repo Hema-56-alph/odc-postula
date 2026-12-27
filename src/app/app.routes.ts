@@ -11,6 +11,7 @@ import { gardePersonnel } from './connexion/auth';
 import { Inscription } from './inscription/inscription';
 import { Admin } from './admin/admin';
 import { Accueil } from './features/accueil/accueil';
+import { Jury } from './jury/jury';
 
 export const routes: Routes = [
     { path: '', component: Accueil },
@@ -22,6 +23,7 @@ export const routes: Routes = [
     { path: 'connexion', component: Connexion },
     { path: 'manager', component: Manager, canActivate: [gardePersonnel] },
     { path: 'recruteur', component: Recruteur, canActivate: [gardePersonnel] },
+    { path: 'jury', component: Jury, canActivate: [gardePersonnel] },
     { path: 'inscription', component: Inscription },
     { path: 'admin', component: Admin, canActivate: [gardePersonnel] },
 ];

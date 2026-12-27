@@ -4,6 +4,7 @@
     @if (connecte()) {
     <p><a routerLink="/manager">Espace manager</a></p>
     <p><a routerLink="/recruteur">Espace recruteur</a></p>
+    <p><a routerLink="/jury">Espace jury</a></p>
     <p><a routerLink="/admin">Administration ({{ demandes() }} demande(s) en attente)</a></p>
     <button type="button" (click)="deconnecter()">Se déconnecter</button>
 

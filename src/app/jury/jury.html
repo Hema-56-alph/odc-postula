@@ -1,0 +1,35 @@
+<main>
+    <h2>Espace jury</h2>
+
+    @for (c of candidatures(); track c.id) {
+    <article>
+        <h3>{{ c.candidat }}</h3>
+        <p>{{ c.titre }} · envoyée le {{ c.date }}</p>
+
+    <form (submit)="enregistrer($event, c.id, note.value, avis.value, choix.value)">
+        <label>
+        Note sur 20
+        <input #note type="number" min="0" max="20" step="0.5" required [value]="evaluations()[c.id]?.note ?? ''" />
+        </label>
+        <label>
+            Commentaire
+        <textarea #avis rows="3" [value]="evaluations()[c.id]?.commentaire ?? ''"></textarea>
+        </label>
+        <label>
+            Décision
+        <select #choix>
+            <option [selected]="evaluations()[c.id]?.decision === 'Retenu'">Retenu</option>
+            <option [selected]="evaluations()[c.id]?.decision === 'Non retenu'">Non retenu</option>
+        </select>
+        </label>
+        <button type="submit">Enregistrer l’évaluation</button>
+    </form>
+
+    @if (evaluations()[c.id]; as e) {
+        <p class="resultat">Enregistré : {{ e.note }}/20 · {{ e.decision }}</p>
+    }
+    </article>
+} @empty {
+    <p>Aucune candidature à évaluer.</p>
+}
+</main>

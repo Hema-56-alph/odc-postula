@@ -1,14 +1,25 @@
 <header>
-    <a class="marque" routerLink="/">
+    <a class="marque" routerLink="/" (click)="fermer()">
     <span class="logo">ODC</span>
     Orange Digital Center
     </a>
 
+<form role="search" (submit)="chercher($event, champ.value)">
+    <input #champ type="search" placeholder="Rechercher une offre" aria-label="Rechercher une offre" />
+    
+    <button type="submit" aria-label="Lancer la recherche"> 🔍  </button>
+</form>
+
+<button type="button" (click)="basculer()" [attr.aria-expanded]="ouvert()">
+    {{ ouvert() ? '✕' : '☰' }} Menu
+</button>
+
+    @if (ouvert()) {
     <nav>
-    <a routerLink="/">Accueil</a>
-    <a routerLink="/offres">Offres</a>
-    <a routerLink="/suivi">Suivre ma candidature</a>
-    <a routerLink="/depot-appel">Déposer un appel</a>
-    <a routerLink="/connexion">Espace personnel</a>
+        <a routerLink="/" (click)="fermer()">Accueil</a>
+        <a routerLink="/offres" (click)="fermer()">Offres</a>
+        <a routerLink="/suivi" (click)="fermer()">Suivre ma candidature</a>
+        <a routerLink="/connexion" (click)="fermer()">Espace personnel</a>
     </nav>
+}
 </header>

@@ -7,9 +7,13 @@
 <main>
     <h2>Offres disponibles</h2>
 
+    @if (recherche()) {
+    <p>Résultats pour « {{ recherche() }} » · <a routerLink="/offres">Tout afficher</a></p>
+}
+
     <div class="liste">
-    @for (offre of offres; track offre.id) {
-    <article>
+    @for (offre of offres(); track offre.id) {
+        <article>
         <span>{{ offre.type }}</span>
         @if (offre.externe) {
         <span class="externe">Externe</span>
@@ -17,7 +21,9 @@
         <h3>{{ offre.titre }}</h3>
         <p>{{ offre.structure }}</p>
         <a [routerLink]="['/offre', offre.id]">Voir l’offre</a>
-        </article>
+    </article>
+    } @empty {
+    <p>Aucune offre trouvée.</p>
     }
-    </div>
+</div>
 </main>

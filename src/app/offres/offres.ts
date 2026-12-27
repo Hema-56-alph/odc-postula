@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { OFFRES } from './donnees';
 
 @Component({
@@ -9,5 +10,14 @@ import { OFFRES } from './donnees';
   styleUrl: './offres.css',
 })
 export class Offres {
-  offres = OFFRES;
+  private parametres = toSignal(inject(ActivatedRoute).queryParamMap);
+
+  recherche = computed(() => this.parametres()?.get('q') ?? '');
+
+  offres = computed(() => {
+    const texte = this.recherche().toLowerCase();
+    return OFFRES.filter((o) =>
+      `${o.titre} ${o.type} ${o.structure}`.toLowerCase().includes(texte),
+    );
+  });
 }
