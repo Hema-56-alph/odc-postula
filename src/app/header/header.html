@@ -10,10 +10,10 @@
     <button type="submit" aria-label="Lancer la recherche"> 🔍  </button>
 </form>
 
-<a class="cloche" routerLink="/notifications" (click)="fermer()" aria-label="Voir les notifications">
-    🔔
+<a class="cloche" routerLink="/notifications" (click)="fermer()" aria-label="Voir les notifications">  🔔
+
     @if (nonLues()) {
-    <span class="compteur">{{ nonLues() }}</span>
+    <span class="compteur">{{ nonLues()  }}</span>
     }
 </a>
 
