@@ -60,3 +60,6 @@ form button {
 form { order: 3;
     flex-basis: 100%;
 } }
+.cloche { position: relative; margin-left: auto; font-size: 22px; }
+.compteur { position: absolute; top: -6px; right: -12px; background: #fff; color: #000; border: 2px solid #ff7900; border-radius: 20px; padding: 0 6px; font-size: 12px; }
+.alerte { display: block; padding: 10px; background: #fff4e8; border-bottom: 3px solid #ff7900; color: #000; text-align: center; }

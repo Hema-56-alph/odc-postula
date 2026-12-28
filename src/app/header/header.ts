@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { nonLues } from '../notifications/donnees';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +11,7 @@ import { Router, RouterLink } from '@angular/router';
 export class Header {
   private router = inject(Router);
   ouvert = signal(false);
+  nonLues = nonLues;
 
   basculer() {
     this.ouvert.update((valeur) => !valeur);

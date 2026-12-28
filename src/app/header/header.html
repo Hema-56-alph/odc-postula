@@ -10,6 +10,13 @@
     <button type="submit" aria-label="Lancer la recherche"> 🔍  </button>
 </form>
 
+<a class="cloche" routerLink="/notifications" (click)="fermer()" aria-label="Voir les notifications">
+    🔔
+    @if (nonLues()) {
+    <span class="compteur">{{ nonLues() }}</span>
+    }
+</a>
+
 <button type="button" (click)="basculer()" [attr.aria-expanded]="ouvert()">
     {{ ouvert() ? '✕' : '☰' }} Menu
 </button>
@@ -23,3 +30,9 @@
     </nav>
 }
 </header>
+
+@if (nonLues()) {
+<a class="alerte" routerLink="/notifications">
+    Vous avez {{ nonLues() }} notification(s) non lue(s) · Voir
+</a>
+}

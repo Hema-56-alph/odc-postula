@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { appels } from '../depot/appels';
 import { OFFRES } from '../offres/donnees';
 import { sauver } from '../stockage';
+import { notifier } from '../notifications/donnees';
 
 @Component({
   selector: 'app-manager',
@@ -24,6 +25,7 @@ export class Manager {
         externe: true,
       });
       sauver('offres', this.offres);
+      notifier(`Nouvelle offre publiée : « ${appel.titre} » (${appel.type})`);
       this.rejeter(id);
     }
   }

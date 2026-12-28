@@ -1,0 +1,15 @@
+<main>
+  <h2>Notifications</h2>
+
+  @for (n of notifications(); track n.id) {
+    <article [class.nouvelle]="!n.lu">
+      <p>{{ n.message }}</p>
+      <small>{{ n.date }}</small>
+      @if (!n.lu) {
+        <button type="button" (click)="marquerLue(n.id)">J’ai lu</button>
+      }
+    </article>
+  } @empty {
+    <p>Aucune notification.</p>
+  }
+</main>
