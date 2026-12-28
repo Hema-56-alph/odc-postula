@@ -1,2 +1,8 @@
-:host { display: flex; flex-direction: column; height: 100vh; }
-.contenu { flex: 1; overflow-y: auto; }
+:host {
+    display: flex;
+    flex-direction: column; height: 100vh;
+}
+.contenu {
+    flex: 1;
+    overflow-y: auto;
+}
